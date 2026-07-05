@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Александр & Анастасия | 27.08.2026</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Raleway', sans-serif; background-color: #E6DDD1; color: #3a3734; line-height: 1.6; padding: 0 15px; }
+    .container { max-width: 700px; margin: 0 auto; padding: 20px 0 40px; }
+    h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 600; color: #556374; }
+    h2 { font-size: 2.2rem; text-align: center; margin-bottom: 20px; letter-spacing: 1px; }
+    h2:after { content: ''; display: block; width: 60px; height: 2px; background: #A8CFE9; margin: 10px auto 0; opacity: 0.9; }
+    .card { background: #FFFFFF; border-radius: 20px; padding: 30px 25px; margin: 25px 0; box-shadow: 0 10px 25px rgba(85, 99, 116, 0.1); border: 1px solid #D6C6B0; text-align: center; }
+    .hero { padding: 40px 20px 30px; background: linear-gradient(135deg, #FDFAF7 0%, #F1ECE4 100%); border-top: 5px solid #556374; }
+    .hero .date-main { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; letter-spacing: 3px; color: #556374; margin-bottom: 15px; background: rgba(168, 207, 233, 0.15); display: inline-block; padding: 5px 25px; border-radius: 30px; }
+    .hero .names { font-family: 'Cormorant Garamond', serif; font-size: 3.8rem; font-weight: 700; color: #2f3b45; line-height: 1.1; }
+    .hero .ampersand { font-style: italic; color: #556374; font-weight: 400; font-size: 3rem; display: block; }
+    .hero .subtitle { font-size: 1rem; letter-spacing: 2px; color: #6b7b8a; margin-top: 10px; text-transform: uppercase; }
+    .timer-grid { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+    .timer-item { background: #FDFAF7; border: 1px solid #D6C6B0; border-radius: 15px; padding: 15px 10px; min-width: 75px; }
+    .timer-number { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 700; color: #556374; line-height: 1; }
+    .timer-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: #6b7b8a; }
+    .calendar-wrapper { display: flex; flex-direction: column; align-items: center; }
+    .month-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; margin-bottom: 15px; color: #2f3b45; }
+    .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; max-width: 350px; margin: 0 auto; }
+    .day-name { font-weight: 600; font-size: 0.8rem; color: #556374; padding: 5px; }
+    .day-cell { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 1rem; border-radius: 50%; font-weight: 500; color: #3a3734; position: relative; } /* Добавили position: relative, чтобы сердечко позиционировалось относительно ячейки */
+    .day-cell.highlight { background: #A8CFE9; color: #1e2b35; font-weight: 700; box-shadow: 0 5px 15px rgba(85, 99, 116, 0.3); animation: pulse 2s infinite; }
+    .day-cell.highlight::after { content: '♥'; position: absolute; top: -15px; right: -5px; font-size: 1.4rem; color: #556374; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.15)); animation: heartbeat 1.5s infinite; }
+    @keyframes heartbeat { 0% { transform: scale(1); } 25% { transform: scale(1.2); } 50% { transform: scale(1); } 75% { transform: scale(1.15); } 100% { transform: scale(1); } }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(85, 99, 116, 0.5); } 70% { box-shadow: 0 0 0 10px rgba(85, 99, 116, 0); } 100% { box-shadow: 0 0 0 0 rgba(85, 99, 116, 0); } }
+    .timeline { text-align: left; max-width: 400px; margin: 0 auto; }
+    .time-item { display: flex; align-items: baseline; gap: 20px; margin-bottom: 20px; border-bottom: 1px dashed #D6C6B0; padding-bottom: 10px; }
+    .time { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 700; color: #556374; min-width: 70px; }
+    .time-desc { font-size: 1.1rem; color: #2f3b45; }
+    .venue-name { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: #2f3b45; margin-bottom: 5px; }
+    .venue-address { color: #6b7b8a; font-size: 1.1rem; }
+    .map-container { margin-top: 20px; border-radius: 15px; overflow: hidden; border: 1px solid #D6C6B0; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+    .map-container img { display: block; width: 100%; height: auto; }
+    .dress-accent { display: inline-block; background: #eaf2f8; color: #2c5a7a; padding: 2px 12px; border-radius: 20px; font-weight: 600; margin: 0 4px; border: 1px solid #A8CFE9; }
+    .rsvp-form { text-align: left; max-width: 450px; margin: 0 auto; }
+    .form-group { margin-bottom: 20px; }
+    label { display: block; font-weight: 500; margin-bottom: 8px; color: #2f3b45; }
+    input, select, textarea { width: 100%; padding: 12px 15px; border: 1px solid #D6C6B0; border-radius: 12px; font-family: 'Raleway', sans-serif; font-size: 1rem; background: #FDFAF7; color: #2f3b45; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #556374; box-shadow: 0 0 0 3px rgba(85, 99, 116, 0.15); }
+    .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 12px; }
+    .radio-option, .checkbox-option { display: flex; align-items: center; gap: 8px; }
+    .radio-option input, .checkbox-option input { width: auto; accent-color: #556374; }
+    .hidden-field { display: none; margin-top: 10px; }
+    .drink-note { margin-top: 10px; font-size: 0.9rem; color: #6b7b8a; font-style: italic; background: #f6f9fb; padding: 8px 12px; border-radius: 8px; border-left: 3px solid #A8CFE9; }
+    button { background: #556374; color: white; border: none; padding: 15px 30px; font-size: 1.1rem; border-radius: 40px; font-weight: 600; letter-spacing: 2px; cursor: pointer; width: 100%; transition: 0.3s; text-transform: uppercase; box-shadow: 0 8px 20px rgba(85, 99, 116, 0.3); }
+    button:hover { background: #3e4a54; transform: translateY(-2px); }
+    .success-message { display: none; text-align: center; padding: 40px 20px; font-size: 1.3rem; color: #556374; font-weight: 600; }
+    .success-message span { font-size: 3rem; color: #A8CFE9; display: block; margin-bottom: 20px; }
+
+    .goodbye-card {
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      min-height: 450px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      overflow: hidden;
+      border: 1px solid #D6C6B0;
+      box-shadow: 0 10px 25px rgba(85, 99, 116, 0.2);
+    }
+    .goodbye-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.3);
+    }
+    .goodbye-content {
+      position: relative;
+      z-index: 2;
+      padding: 30px;
+    }
+    .goodbye-content h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 15px;
+    }
+    .goodbye-content h2:after {
+      display: none;
+    }
+    .goodbye-content .heart {
+      font-size: 3rem;
+      color: #A8CFE9;
+      margin-bottom: 15px;
+    }
+    .goodbye-content .signature {
+      font-size: 1.2rem;
+      font-style: italic;
+      color: rgba(255,255,255,0.9);
+    }
+    @media (max-width: 600px) {
+      .hero .names { font-size: 2.8rem; }
+      .timer-number { font-size: 2rem; }
+      .calendar-grid { gap: 4px; }
+      .day-cell { font-size: 0.8rem; }
+      .goodbye-card { min-height: 350px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Герой -->
+  <div class="card hero">
+    <div class="date-main">27.08.2026 <span style="color:#A8CFE9;">♥</span></div>
+    <h1 class="names">Александр <span class="ampersand">&</span> Анастасия</h1>
+    <p class="subtitle">Приглашение на свадьбу</p>
+  </div>
+
+  <!-- Таймер -->
+  <div class="card">
+    <h2>До торжества осталось</h2>
+    <div class="timer-grid" id="timer">
+      <div class="timer-item"><span class="timer-number" id="days">00</span><span class="timer-label">Дней</span></div>
+      <div class="timer-item"><span class="timer-number" id="hours">00</span><span class="timer-label">Часов</span></div>
+      <div class="timer-item"><span class="timer-number" id="minutes">00</span><span class="timer-label">Минут</span></div>
+      <div class="timer-item"><span class="timer-number" id="seconds">00</span><span class="timer-label">Секунд</span></div>
+    </div>
+  </div>
+
+  <!-- Календарь -->
+  <div class="card">
+    <h2>Сохраните дату</h2>
+    <div class="calendar-wrapper">
+      <div class="month-title">Август 2026</div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+  </div>
+
+  <!-- Расписание -->
+  <div class="card">
+    <h2>Расписание вечера</h2>
+    <div class="timeline">
+      <div class="time-item"><span class="time">16:30</span><span class="time-desc">Сбор гостей</span></div>
+      <div class="time-item"><span class="time">17:00</span><span class="time-desc">Выход жениха и невесты <br> и начало банкета</span></div>
+      <div class="time-item"><span class="time">22:00</span><span class="time-desc">Завершение вечера</span></div>
+    </div>
+  </div>
+
+  <!-- Место проведения с картой -->
+  <div class="card">
+    <h2>Место проведения</h2>
+    <div class="venue-name">Ресторан Vinity на Фонтанке</div>
+    <p class="venue-address">Набережная реки Фонтанки 40/68</p>
+    <div class="map-container">
+      <a href="https://yandex.ru/maps/?text=59.9336,30.3444" target="_blank" rel="noopener">
+        <img src="https://static-maps.yandex.ru/1.x/?ll=30.3444,59.9336&z=15&size=600,250&l=map&pt=30.3444,59.9336,pm2rdm" 
+             alt="Карта ресторана" style="width:100%; border-radius:15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+      </a>
+    </div>
+    <p style="margin-top: 10px; font-size: 0.9rem;">
+      <a href="https://yandex.ru/maps/2/saint-petersburg/house/naberezhnaya_reki_fontanki_40_68/Z0kYdQNkTEAGQFtjfXVycnthYg==/?ll=30.344552%2C59.933726&z=17.62" target="_blank" rel="noopener" style="color: #556374;">Открыть в большой карте</a>
+    </p>
+  </div>
+
+  <!-- Дресс-код -->
+  <div class="card">
+    <h2>Дресс-код</h2>
+    <p>Главное — выдержать <strong>официальный стиль</strong>.</p>
+    <p>Будем рады <span class="dress-accent">голубому элементу</span> в вашем образе.</p>
+  </div>
+
+  <!-- Анкета RSVP -->
+  <div class="card" id="rsvpBlock">
+    <h2>Подтверждение присутствия</h2>
+    <p id="rsvpIntro" style="margin-bottom: 25px; color: #6b7b8a;">Пожалуйста, заполните анкету — это поможет нам подготовиться.</p>
+
+    <form class="rsvp-form" id="rsvpForm">
+      <div class="form-group">
+        <label>Ваше имя и фамилия</label>
+        <input type="text" name="name" placeholder="Иван Иванов" required>
+      </div>
+
+      <div class="form-group">
+        <label>Сможете ли вы присутствовать?</label>
+        <div class="radio-group">
+          <label class="radio-option"><input type="radio" name="attendance" value="yes" required> Да, с радостью!</label>
+          <label class="radio-option"><input type="radio" name="attendance" value="no"> К сожалению, нет</label>
+          <label class="radio-option"><input type="radio" name="attendance" value="maybe"> Пока затрудняюсь ответить</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Какое вы предпочитаете горячее блюдо?</label>
+        <div class="radio-group">
+          <label class="radio-option"><input type="radio" name="main_dish" value="filet_mignon" required> Филе миньон с грушей, брюне из сельдерея и клюквенным соусом</label>
+          <label class="radio-option"><input type="radio" name="main_dish" value="salmon"> Стейк из филе лосося с киноа, авокадо, томатами черри и цитрусовым соусом</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Какие напитки предпочитаете? (можно выбрать несколько)</label>
+        <div class="checkbox-group">
+          <label class="checkbox-option"><input type="checkbox" name="drinks" value="soft"> Безалкогольные напитки</label>
+          <label class="checkbox-option"><input type="checkbox" name="drinks" value="sparkling"> Игристое вино</label>
+          <label class="checkbox-option"><input type="checkbox" name="drinks" value="red_dry"> Вино красное сухое / полусухое</label>
+          <label class="checkbox-option"><input type="checkbox" name="drinks" value="red_sweet"> Вино красное сладкое</label>
+          <label class="checkbox-option"><input type="checkbox" name="drinks" value="white_dry"> Вино белое сухое / полусухое</label>
+          <label class="checkbox-option"><input type="checkbox" name="drinks" value="white_sweet"> Вино белое сладкое</label>
+          <label class="checkbox-option"><input type="checkbox" name="drinks" value="cocktails"> Коктейли</label>
+        </div>
+        <div class="drink-note">
+          ✦ Крепкий алкоголь (водка, виски, коньяк и т.п.) мы не закупаем заранее. При желании вы можете принести его с собой.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Есть ли у вас аллергия или особые пожелания по питанию?</label>
+        <div class="radio-group" id="allergyRadio">
+          <label class="radio-option"><input type="radio" name="allergy_status" value="no" checked> Нет</label>
+          <label class="radio-option"><input type="radio" name="allergy_status" value="yes"> Да, есть</label>
+        </div>
+        <div class="hidden-field" id="allergyDetails">
+          <input type="text" name="allergy_text" placeholder="Укажите, на что именно аллергия">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Ваши пожелания молодоженам (по желанию)</label>
+        <textarea name="wishes" rows="3" placeholder="Несколько тёплых слов..."></textarea>
+      </div>
+
+      <button type="submit">Отправить ответ</button>
+    </form>
+
+    <div class="success-message" id="successMessage">
+      <span>♥</span> Спасибо! Ваш ответ принят.
+    </div>
+  </div>
+
+  <!-- Прощальный блок с фото на весь фон -->
+  <div class="goodbye-card" style="background-image: url('20200803-IMG_9257.jpg');">
+    <div class="goodbye-content">
+      <h2>До встречи!</h2>
+      <div class="heart">♥</div>
+      <p class="signature">С любовью, Александр и Анастасия</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Таймер
+  function updateTimer() {
+    const target = new Date("August 27, 2026 16:30:00").getTime();
+    const now = new Date().getTime();
+    const dist = target - now;
+
+    if (dist < 0) {
+      document.getElementById('timer').innerHTML = '<div class="timer-item" style="width:100%"><span class="timer-number">СЕГОДНЯ!</span></div>';
+      return;
+    }
+
+    const d = Math.floor(dist / (1000 * 60 * 60 * 24));
+    const h = Math.floor((dist % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const m = Math.floor((dist % (1000 * 60 * 60)) / (1000 * 60));
+    const s = Math.floor((dist % (1000 * 60)) / 1000);
+
+    document.getElementById('days').innerText = String(d).padStart(2, '0');
+    document.getElementById('hours').innerText = String(h).padStart(2, '0');
+    document.getElementById('minutes').innerText = String(m).padStart(2, '0');
+    document.getElementById('seconds').innerText = String(s).padStart(2, '0');
+  }
+  setInterval(updateTimer, 1000);
+  updateTimer();
+
+  // Календарь
+  function buildCalendar() {
+    const grid = document.getElementById('calendarGrid');
+    ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach(day => {
+      const el = document.createElement('div');
+      el.className = 'day-name';
+      el.innerText = day;
+      grid.appendChild(el);
+    });
+
+    const firstDay = 5; // 1 авг 2026 – суббота
+    for (let i = 0; i < firstDay; i++) {
+      grid.appendChild(document.createElement('div')).className = 'day-cell';
+    }
+
+    for (let d = 1; d <= 31; d++) {
+      const cell = document.createElement('div');
+      cell.className = 'day-cell' + (d === 27 ? ' highlight' : '');
+      cell.innerText = d;
+      grid.appendChild(cell);
+    }
+  }
+  buildCalendar();
+
+  // Логика поля аллергии
+  document.querySelectorAll('input[name="allergy_status"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+      document.getElementById('allergyDetails').style.display = this.value === 'yes' ? 'block' : 'none';
+      if (this.value !== 'yes') document.querySelector('input[name="allergy_text"]').value = '';
+    });
+  });
+
+  // Отправка формы через Formspree
+  const form = document.getElementById('rsvpForm');
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+    // Собираем выбранные чекбоксы напитков в строку
+    const drinkCheckboxes = form.querySelectorAll('input[name="drinks"]:checked');
+    let drinksArray = [];
+    drinkCheckboxes.forEach(cb => drinksArray.push(cb.value));
+    formData.delete('drinks');
+    formData.append('drinks', drinksArray.join(', '));
+
+    try {
+      const response = await fetch('https://formspree.io/f/xbdvwzqk', {
+        method: 'POST',
+        body: formData,
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
+
+      if (response.ok) {
+        document.getElementById('rsvpForm').style.display = 'none';
+        document.getElementById('rsvpIntro').style.display = 'none';
+        document.getElementById('successMessage').style.display = 'block';
+        document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+      } else {
+        alert('Упс! Что-то пошло не так. Попробуйте ещё раз.');
+      }
+    } catch (error) {
+      alert('Ошибка сети. Проверьте подключение к интернету.');
+    }
+  });
+</script>
+
+</body>
+</html>
